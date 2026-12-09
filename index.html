@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>鸡你太美</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>
+window.__jnOk=false;
+function __jnDiag(t){var d=document.getElementById('diag');if(d){d.textContent=t;d.style.display='block';}var l=document.getElementById('loading');if(l)l.style.display='none';}
+window.onerror=function(m,s,l){__jnDiag('页面脚本出错了，把这句截图发给作者：'+m+'（第'+l+'行）');};
+setTimeout(function(){if(!window.__jnOk)__jnDiag('动画脚本还没加载完，可能是网络慢。等几秒或下拉刷新；还不行就点右上角“…”用浏览器打开。');},9000);
+</script>
 <meta name="theme-color" content="#1b1030">
 <meta name="format-detection" content="telephone=no">
 <style>
@@ -20,7 +24,7 @@ LAYOUT: 大标题、舞台满宽、按钮一排、快捷键小字
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
 header{padding:24px 16px 4px;text-align:center}
-h1{font-family:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-weight:400;font-size:clamp(48px,11vw,104px);line-height:1;margin:0;letter-spacing:.04em;color:var(--yel);text-shadow:0 4px 0 var(--org),0 10px 30px rgba(255,120,30,.45)}
+h1{font-family:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-weight:800;font-size:clamp(48px,11vw,104px);line-height:1;margin:0;letter-spacing:.04em;color:var(--yel);text-shadow:0 4px 0 var(--org),0 10px 30px rgba(255,120,30,.45)}
 h1 span{display:inline-block;animation:hop 1s ease-in-out infinite}
 h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}h1 span:nth-child(4){animation-delay:.36s}
 @keyframes hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
@@ -45,6 +49,9 @@ kbd{font:inherit;border:1px solid currentColor;border-radius:4px;padding:0 4px}
 button:disabled{opacity:.4;cursor:default;transform:none}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--cyan);color:var(--cyan);text-decoration:none;font-family:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:17px}
 .pill:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.loading{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:14px;opacity:.85;pointer-events:none}
+.diag{display:none;max-width:640px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:#ff4fa3;color:#fff;font-size:15px;text-align:center}
+button{font-weight:700}
 @media(prefers-reduced-motion:reduce){h1 span{animation:none}}
 </style>
 </head>
@@ -55,7 +62,7 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 </header>
 
 <div class="stage" id="stage">
-<svg id="svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="穿背带裤留中分的原创卡通小鸡在舞台上表演">
+<svg id="svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="穿背带裤留中分的原创卡通小鸡在舞台上表演">
 <defs>
   <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a26"/><stop offset="1" stop-color="#2d1755"/></linearGradient>
   <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2a86"/><stop offset="1" stop-color="#1b1030"/></linearGradient>
@@ -95,11 +102,11 @@ button:disabled{opacity:.4;cursor:default;transform:none}
   <g id="dots"></g>
   <g id="fog" filter="url(#blur)" opacity=".32"><ellipse cx="180" cy="414" rx="170" ry="20" fill="#d8c8ff"/><ellipse cx="620" cy="418" rx="190" ry="22" fill="#d8c8ff"/><ellipse cx="400" cy="428" rx="160" ry="16" fill="#ffd9f0"/></g>
   <ellipse id="shadow" cx="400" cy="420" rx="70" ry="12" fill="#000" opacity=".38"/>
-  <ellipse id="ballShadow" cx="470" cy="420" rx="20" ry="5" fill="#000" opacity=".35"/>
+  <ellipse id="ballShadow" cx="488" cy="420" rx="20" ry="5" fill="#000" opacity=".35"/>
   <g id="stampL"></g>
 
   <!-- 原创小鸡 -->
-  <g id="chick">
+  <g id="chick" transform="translate(400,330)">
     <g id="legL">
       <path d="M-18,44 L-22,80" stroke="#ff8a1f" stroke-width="7" stroke-linecap="round"/>
       <path d="M-22,80 l-14,5 M-22,80 l0,9 M-22,80 l12,5" stroke="#ff8a1f" stroke-width="5.5" stroke-linecap="round"/>
@@ -133,7 +140,7 @@ button:disabled{opacity:.4;cursor:default;transform:none}
       <path d="M0,0 Q34,6 29,32 L13,32 Q8,24 0,14 Z" fill="url(#shirtG)" stroke="#8d93aa" stroke-width="2"/>
       <path d="M30,27 H12 V33 H30 Z" fill="#fff" stroke="#8d93aa" stroke-width="1.5"/>
       <path d="M30,33 Q36,46 24,47 Q12,46 13,33 Z" fill="#ffd23a" stroke="#a87300" stroke-width="2"/>
-      <g id="spinBall" transform="translate(30,70)" style="display:none"><use id="spinUse" href="#ballArt"/></g>
+      <g id="spinBall" transform="translate(30,70)" style="display:none"><use id="spinUse" href="#ballArt" xlink:href="#ballArt"/></g>
     </g>
     <!-- 头 -->
     <g id="head" transform="translate(0,-74)">
@@ -166,14 +173,16 @@ button:disabled{opacity:.4;cursor:default;transform:none}
       <path d="M30,27 H12 V33 H30 Z" fill="#fff" stroke="#8d93aa" stroke-width="1.5"/><path d="M30,33 Q36,46 24,47 Q12,46 13,33 Z" fill="#ffd23a" stroke="#a87300" stroke-width="2"/></g>
   </g>
 
-  <g id="ball"><use id="ballUse" href="#ballArt"/><ellipse cx="-7" cy="-9" rx="6" ry="3.4" fill="#fff" opacity=".35" transform="rotate(-35 -7 -9)"/></g>
+  <g id="ball" transform="translate(488,400)"><use id="ballUse" href="#ballArt" xlink:href="#ballArt"/><ellipse cx="-7" cy="-9" rx="6" ry="3.4" fill="#fff" opacity=".35" transform="rotate(-35 -7 -9)"/></g>
   <g id="fx"></g>
   <g id="crowd"></g>
 </g>
 <rect id="dim" width="800" height="500" fill="#000" opacity="0" pointer-events="none"/>
 <rect id="flash" width="800" height="500" fill="#fff" opacity="0" pointer-events="none"/>
 </svg>
+<div id="loading" class="loading">动画加载中…</div>
 </div>
+<p id="diag" class="diag" role="status"></p>
 
 <div class="ctrl" role="group" aria-label="切换动作">
   <button data-m="sing">唱</button>
@@ -203,6 +212,8 @@ button:disabled{opacity:.4;cursor:default;transform:none}
 
 <script>
 {
+window.__jnOk=true;{const ld=document.getElementById('loading');if(ld)ld.style.display='none';}
+function svgAdd(parent,str){const doc=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+str+'</svg>','image/svg+xml'),out=[],kids=doc.documentElement.childNodes;for(let i=0;i<kids.length;i++){if(kids[i].nodeType===1){const n=document.importNode(kids[i],true);parent.appendChild(n);out.push(n);}}return out;}
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mod=(a,n)=>((a%n)+n)%n, cl=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -219,12 +230,11 @@ let items=[], stamps=[], lastSeg=null, lastB=-1, lastHB=-1, blinkAt=2, blinkEnd=
 
 // 舞台灯泡 + 观众
 E.dots=$('dots');
-E.dots.innerHTML=Array.from({length:22},(_,i)=>`<circle cx="${20+i*36}" cy="376" r="4" fill="${i%2?'#ffd23a':'#ff4fa3'}"/>`).join('');
-const bulbs=[...E.dots.children];
-E.crowd.innerHTML=Array.from({length:15},(_,i)=>{const x=22+i*54+(i%2)*8, s=(.82+((i*37)%10)/40).toFixed(2), c=i%3?'#ffd23a':'#ff4fa3';
+const bulbs=svgAdd(E.dots,Array.from({length:22},(_,i)=>`<circle cx="${20+i*36}" cy="376" r="4" fill="${i%2?'#ffd23a':'#ff4fa3'}"/>`).join(''));
+const fanEls=svgAdd(E.crowd,Array.from({length:15},(_,i)=>{const x=22+i*54+(i%2)*8, s=(.82+((i*37)%10)/40).toFixed(2), c=i%3?'#ffd23a':'#ff4fa3';
   return `<g class="fan" data-x="${x}" data-s="${s}"><path d="M-27,0 Q-27,-34 0,-37 Q27,-34 27,0 Z" fill="#0b0616"/><circle cy="-48" r="15" fill="#0b0616"/>
-  <g class="arm"><path d="M14,-26 L22,-58" stroke="#0b0616" stroke-width="8" stroke-linecap="round"/><path d="M22,-58 V-94" stroke="${c}" stroke-width="14" opacity=".28" stroke-linecap="round"/><path d="M22,-58 V-94" stroke="${c}" stroke-width="5" stroke-linecap="round"/></g></g>`}).join('');
-const fans=[...E.crowd.children].map((g,i)=>({g,i,arm:g.querySelector('.arm'),x:+g.dataset.x,s:+g.dataset.s}));
+  <g class="arm"><path d="M14,-26 L22,-58" stroke="#0b0616" stroke-width="8" stroke-linecap="round"/><path d="M22,-58 V-94" stroke="${c}" stroke-width="14" opacity=".28" stroke-linecap="round"/><path d="M22,-58 V-94" stroke="${c}" stroke-width="5" stroke-linecap="round"/></g></g>`}).join(''));
+const fans=fanEls.map((g,i)=>({g,i,arm:g.querySelector('.arm'),x:+g.getAttribute('data-x'),s:+g.getAttribute('data-s')}));
 
 function measure(){try{const w=E.lt1.getComputedTextLength();if(w>50)L=w;}catch(e){}E.lt2.setAttribute('x',L);}
 measure(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
@@ -241,7 +251,7 @@ function stamp(s,size){const e=mk('text',{y:size*.36,'font-size':size,fill:'#ffd
   e.textContent=s;stamps.push({e,age:0});flashV=Math.max(flashV,.16);punch=1;}
 
 // 模式按钮
-const btns=[...document.querySelectorAll('[data-m]')];
+const btns=Array.prototype.slice.call(document.querySelectorAll('[data-m]'));
 function endIntro(){if(!intro)return;intro=false;introDone=true;E.dim.setAttribute('opacity',0);}
 function setMode(m){endIntro();mode=m;btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));
   const b=btns.find(x=>x.dataset.m===m);word(b.textContent+'!',400,150,0,-30,46,'#ffd23a',1.3);if(m==='all')confetti(70);}
@@ -306,18 +316,18 @@ function setBPM(v){v=cl(+v||120,50,220);BPM=v;BEAT=60/BPM;bpmIn.value=Math.round
 bpmIn.addEventListener('change',()=>setBPM(bpmIn.value));
 $('half').addEventListener('click',()=>setBPM(BPM/2));$('dbl').addEventListener('click',()=>setBPM(BPM*2));
 $('pick').addEventListener('click',()=>fileIn.click());
-fileIn.addEventListener('change',async()=>{const f=fileIn.files&&fileIn.files[0];if(!f)return;
-  try{if(!ac)initAudio();ac.resume();nameEl.textContent='正在解析和测速…';
-    const ab=await f.arrayBuffer();
-    const buf=await new Promise((res,rej)=>{const p=ac.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej);});
-    if(song&&song.playing)pauseSong();
-    await new Promise(r=>setTimeout(r,30));
-    const r=detect(buf)||{bpm:120,off:0};
+fileIn.addEventListener('change',()=>{const f=fileIn.files&&fileIn.files[0];if(!f)return;fileIn.value='';
+  const fail=()=>{nameEl.textContent='这个文件解析不了，换个 mp3 或 wav 试试';};
+  try{if(!ac)initAudio();ac.resume();}catch(e){fail();return;}
+  nameEl.textContent='正在解析和测速…';
+  new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsArrayBuffer(f);})
+  .then(ab=>new Promise((res,rej)=>{const p=ac.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej);}))
+  .then(buf=>new Promise(r=>setTimeout(()=>r(buf),30)))
+  .then(buf=>{if(song&&song.playing)pauseSong();const r=detect(buf)||{bpm:120,off:0};
     song={buf,off:r.off,pos:0,playing:false,src:null,t0:0};setBPM(r.bpm);
     nameEl.textContent=f.name.replace(/\.[^.]+$/,'')+` · 约 ${Math.round(r.bpm)} BPM`;nameEl.title=f.name;
-    playBtn.disabled=false;playSong();
-  }catch(e){nameEl.textContent='这个文件解析不了，换个 mp3 或 wav 试试';}
-  fileIn.value='';});
+    playBtn.disabled=false;playSong();})
+  .catch(fail);});
 function playSong(){if(!song)return;if(!ac)initAudio();stopDrums();ac.resume();endIntro();
   if(song.pos>=song.buf.duration-.05)song.pos=0;
   const src=ac.createBufferSource();src.buffer=song.buf;src.connect(an);src.start(0,song.pos);
@@ -346,7 +356,7 @@ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return
 
 // ---------- 动画 ----------
 const H=[1,1,-1,-1,1,1,-1,1]; // 运球手：右右左左(胯下)右右左右
-function frame(now){
+function frameBody(now){
   const dt=Math.min(.05,Math.max(.001,(now-prev)/1000)); prev=now;
   const songOn=!!(song&&song.playing);
   const t=songOn?ac.currentTime-song.t0-song.off-lat():(now-start)/1000, tp=now/1000; lastT=t;
@@ -451,8 +461,9 @@ function frame(now){
   items=items.filter(p=>{p.age+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
     S(p.e,`translate(${p.x},${p.y}) rotate(${p.r})`);p.e.setAttribute('opacity',Math.max(0,1-p.age/p.life));
     if(p.age>p.life){p.e.remove();return false}return true;});
-  requestAnimationFrame(frame);
 }
+let frameErr=false;
+function frame(now){try{frameBody(now);}catch(e){if(!frameErr){frameErr=true;__jnDiag('动画出错了，把这句截图发给作者：'+(e&&e.message));}}requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 }
 </script>
