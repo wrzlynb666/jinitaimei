@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鸡你太美</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<meta name="theme-color" content="#1b1030">
+<meta name="format-detection" content="telephone=no">
+<style>
+/*
+VOICE: 鬼畜综艺舞台，热闹、夸张、好笑
+IDEA: 选秀出道舞台 + 鬼畜区剪辑（砸字、复读、镜头怼脸）
+PICTURE: 背带裤中分小鸡在LED屏前表演，前排荧光棒跟拍子摇
+COLOUR and TYPE: 深紫舞台、鸡黄主角、篮球橙与应援粉点缀；站酷快乐体
+LAYOUT: 大标题、舞台满宽、按钮一排、快捷键小字
+*/
+:root{color-scheme:dark;--bg:#1b1030;--ink:#fff6dc;--yel:#ffd23a;--org:#ff7a1a;--pink:#ff4fa3;--cyan:#7ff3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+header{padding:24px 16px 4px;text-align:center}
+h1{font-family:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-weight:400;font-size:clamp(48px,11vw,104px);line-height:1;margin:0;letter-spacing:.04em;color:var(--yel);text-shadow:0 4px 0 var(--org),0 10px 30px rgba(255,120,30,.45)}
+h1 span{display:inline-block;animation:hop 1s ease-in-out infinite}
+h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}h1 span:nth-child(4){animation-delay:.36s}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.sub{margin:10px 0 0;font-size:17px;opacity:.88}
+.sub b{color:var(--yel);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{position:relative;width:100%;max-width:1040px;margin:8px auto 0;aspect-ratio:16/10;min-height:300px;cursor:pointer;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px 16px 6px;max-width:900px;margin:0 auto}
+button{font-family:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:21px;min-height:48px;padding:6px 20px;border-radius:999px;border:3px solid var(--yel);background:transparent;color:var(--yel);cursor:pointer;transition:transform .12s,background .12s}
+button:hover{transform:translateY(-2px)}
+button[aria-pressed=true]{background:var(--yel);color:#2a1600}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.fx{border-color:var(--pink);color:var(--pink)}
+.fx[aria-pressed=true]{background:var(--pink);color:#fff}
+footer{text-align:center;font-size:13px;opacity:.62;padding:8px 16px 28px}
+kbd{font:inherit;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+.song{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:6px 16px 2px;max-width:900px;margin:0 auto;font-size:15px}
+.song .sm{font-size:17px;padding:4px 14px;min-height:44px}
+.song input[type=number]{font:16px "Noto Sans SC",sans-serif;width:88px;min-height:44px;padding:4px 10px;border-radius:12px;border:2px solid var(--yel);background:transparent;color:var(--ink)}
+#songName{opacity:.88;max-width:20em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint{text-align:center;font-size:13px;opacity:.7;margin:4px auto 0;max-width:640px;padding:0 16px}
+button:disabled{opacity:.4;cursor:default;transform:none}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--cyan);color:var(--cyan);text-decoration:none;font-family:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:17px}
+.pill:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){h1 span{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1 aria-label="鸡你太美"><span>鸡</span><span>你</span><span>太</span><span>美</span></h1>
+  <p class="sub">个人练习生 · 喜欢唱、跳、Rap、篮球 · 练习时长 <b id="clock">两年半</b></p>
+</header>
+
+<div class="stage" id="stage">
+<svg id="svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="穿背带裤留中分的原创卡通小鸡在舞台上表演">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a26"/><stop offset="1" stop-color="#2d1755"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2a86"/><stop offset="1" stop-color="#1b1030"/></linearGradient>
+  <linearGradient id="beamY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".6"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="beamPk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fa3" stop-opacity=".7"/><stop offset="1" stop-color="#ff4fa3" stop-opacity="0"/></linearGradient>
+  <radialGradient id="ballG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffb26b"/><stop offset="1" stop-color="#d9520a"/></radialGradient>
+  <radialGradient id="bodyG" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#ffd23a"/><stop offset="1" stop-color="#e9a50a"/></radialGradient>
+  <linearGradient id="shirtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dcea"/></linearGradient>
+  <linearGradient id="pantsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3a5b0"/><stop offset="1" stop-color="#70727e"/></linearGradient>
+  <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2e1a"/><stop offset="1" stop-color="#170d06"/></linearGradient>
+  <clipPath id="bodyClip"><ellipse rx="56" ry="62"/></clipPath>
+  <clipPath id="ledClip"><rect x="178" y="42" width="444" height="174" rx="6"/></clipPath>
+  <pattern id="ledGrid" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0,0 H6 M0,0 V6" stroke="#120a22" stroke-width="2"/></pattern>
+  <filter id="blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+  <g id="ballArt"><circle r="20" fill="url(#ballG)" stroke="#5a2200" stroke-width="2"/><g fill="none" stroke="#5a2200" stroke-width="2"><path d="M-20,0 H20 M0,-20 V20"/><path d="M-14,-14 Q-4,0 -14,14 M14,-14 Q4,0 14,14"/></g></g>
+</defs>
+
+<g id="world">
+  <rect width="800" height="500" fill="url(#wall)"/>
+  <!-- LED 大屏 -->
+  <rect x="170" y="34" width="460" height="190" rx="12" fill="#120a22" stroke="#3a2466" stroke-width="5"/>
+  <g clip-path="url(#ledClip)">
+    <g id="ledTxt" font-family="ZCOOL KuaiLe, PingFang SC, Microsoft YaHei, sans-serif" font-size="120" fill="#ffd23a" opacity=".3">
+      <text id="lt1" x="0" y="172">唱 · 跳 · RAP · 篮球 · 两年半 · </text>
+      <text id="lt2" x="900" y="172">唱 · 跳 · RAP · 篮球 · 两年半 · </text>
+    </g>
+    <rect x="170" y="34" width="460" height="190" fill="url(#ledGrid)"/>
+  </g>
+  <!-- 灯光 -->
+  <polygon id="beamL" points="120,-10 160,-10 400,430 250,430" fill="url(#beamY)"/>
+  <polygon id="beamR" points="640,-10 680,-10 550,430 400,430" fill="url(#beamY)"/>
+  <polygon id="beamP1" points="40,-10 56,-10 330,430 270,430" fill="url(#beamPk)" opacity="0"/>
+  <polygon id="beamP2" points="744,-10 760,-10 530,430 470,430" fill="url(#beamPk)" opacity="0"/>
+  <!-- 地板 -->
+  <rect y="380" width="800" height="120" fill="url(#floor)"/>
+  <ellipse cx="400" cy="420" rx="260" ry="34" fill="#fff3b0" opacity=".13"/>
+  <g id="dots"></g>
+  <g id="fog" filter="url(#blur)" opacity=".32"><ellipse cx="180" cy="414" rx="170" ry="20" fill="#d8c8ff"/><ellipse cx="620" cy="418" rx="190" ry="22" fill="#d8c8ff"/><ellipse cx="400" cy="428" rx="160" ry="16" fill="#ffd9f0"/></g>
+  <ellipse id="shadow" cx="400" cy="420" rx="70" ry="12" fill="#000" opacity=".38"/>
+  <ellipse id="ballShadow" cx="470" cy="420" rx="20" ry="5" fill="#000" opacity=".35"/>
+  <g id="stampL"></g>
+
+  <!-- 原创小鸡 -->
+  <g id="chick">
+    <g id="legL">
+      <path d="M-18,44 L-22,80" stroke="#ff8a1f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-22,80 l-14,5 M-22,80 l0,9 M-22,80 l12,5" stroke="#ff8a1f" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M-29,36 h22 l-1,22 h-20 z" fill="url(#pantsG)" stroke="#4d4f5a" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <g id="legR">
+      <path d="M18,44 L22,80" stroke="#ff8a1f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M22,80 l14,5 M22,80 l0,9 M22,80 l-12,5" stroke="#ff8a1f" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M29,36 h-22 l1,22 h20 z" fill="url(#pantsG)" stroke="#4d4f5a" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <ellipse rx="56" ry="62" fill="url(#bodyG)"/>
+    <g clip-path="url(#bodyClip)">
+      <path d="M-60,-70 H60 V14 Q0,32 -60,14 Z" fill="url(#shirtG)"/>
+      <path d="M0,-40 V16" stroke="#c4c8d8" stroke-width="2"/>
+      <circle cx="0" cy="-16" r="2.4" fill="#b5b9cb"/><circle cx="0" cy="-2" r="2.4" fill="#b5b9cb"/>
+      <path d="M-60,8 Q0,28 60,8 V80 H-60 Z" fill="url(#pantsG)"/>
+      <path d="M-60,8 Q0,28 60,8" fill="none" stroke="#4d4f5a" stroke-width="3"/>
+      <path d="M-16,40 Q0,46 16,40 M0,22 V62" fill="none" stroke="#5e606b" stroke-width="2"/>
+      <path d="M-28,-56 L-22,14 M28,-56 L22,14" stroke="url(#pantsG)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-28,-56 L-22,14 M28,-56 L22,14" stroke="#5e606b" stroke-width="1.5" stroke-dasharray="3 3"/>
+    </g>
+    <ellipse rx="56" ry="62" fill="none" stroke="#5a3a10" stroke-width="3"/>
+    <circle cx="-22" cy="12" r="5" fill="#eceef5" stroke="#4d4f5a" stroke-width="2"/><circle cx="22" cy="12" r="5" fill="#eceef5" stroke="#4d4f5a" stroke-width="2"/>
+    <!-- 翅膀 = 白衬衫袖子 -->
+    <g id="wingL" transform="translate(-50,-6)">
+      <path d="M0,0 Q-34,6 -29,32 L-13,32 Q-8,24 0,14 Z" fill="url(#shirtG)" stroke="#8d93aa" stroke-width="2"/>
+      <path d="M-30,27 H-12 V33 H-30 Z" fill="#fff" stroke="#8d93aa" stroke-width="1.5"/>
+      <path d="M-30,33 Q-36,46 -24,47 Q-12,46 -13,33 Z" fill="#ffd23a" stroke="#a87300" stroke-width="2"/>
+    </g>
+    <g id="wingR" transform="translate(50,-6)">
+      <path d="M0,0 Q34,6 29,32 L13,32 Q8,24 0,14 Z" fill="url(#shirtG)" stroke="#8d93aa" stroke-width="2"/>
+      <path d="M30,27 H12 V33 H30 Z" fill="#fff" stroke="#8d93aa" stroke-width="1.5"/>
+      <path d="M30,33 Q36,46 24,47 Q12,46 13,33 Z" fill="#ffd23a" stroke="#a87300" stroke-width="2"/>
+      <g id="spinBall" transform="translate(30,70)" style="display:none"><use id="spinUse" href="#ballArt"/></g>
+    </g>
+    <!-- 头 -->
+    <g id="head" transform="translate(0,-74)">
+      <path d="M-9,-38 Q-8,-60 0,-50 Q7,-64 11,-38 Z" fill="#e8322f" stroke="#8a1a18" stroke-width="2"/>
+      <circle r="42" fill="url(#bodyG)" stroke="#5a3a10" stroke-width="3"/>
+      <g id="eyesO">
+        <ellipse cx="-15" cy="0" rx="7" ry="9.5" fill="#20140a"/><ellipse cx="15" cy="0" rx="7" ry="9.5" fill="#20140a"/>
+        <circle cx="-12.5" cy="-4" r="3" fill="#fff"/><circle cx="17.5" cy="-4" r="3" fill="#fff"/>
+        <circle cx="-17" cy="4" r="1.4" fill="#fff"/><circle cx="13" cy="4" r="1.4" fill="#fff"/>
+      </g>
+      <g id="eyesH" style="display:none" fill="none" stroke="#20140a" stroke-width="4" stroke-linecap="round"><path d="M-22,3 Q-15,-8 -8,3"/><path d="M8,3 Q15,-8 22,3"/></g>
+      <ellipse cx="-27" cy="13" rx="7" ry="4" fill="#ff7aa8" opacity=".7"/><ellipse cx="27" cy="13" rx="7" ry="4" fill="#ff7aa8" opacity=".7"/>
+      <path d="M-10,8 L0,2 L10,8 L0,14 Z" fill="#ff8a1f" stroke="#a84e00" stroke-width="1.5" stroke-linejoin="round"/>
+      <path id="beakB" d="M-8,12 L0,14 L8,12 L0,20 Z" fill="#e66d00" stroke="#a84e00" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- 招牌中分 -->
+      <g id="hairTop"><path d="M-46,-16 C-50,-52 -18,-58 0,-54 C18,-58 50,-52 46,-16 C34,-40 14,-44 0,-42 C-14,-44 -34,-40 -46,-16 Z" fill="url(#hairG)" stroke="#120a05" stroke-width="2"/></g>
+      <g id="hairL">
+        <path d="M-1,-46 C-22,-50 -46,-40 -49,-14 C-51,2 -45,10 -38,15 C-41,0 -36,-12 -26,-17 C-16,-21 -8,-18 -4,-7 Z" fill="url(#hairG)" stroke="#120a05" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M-8,-40 C-26,-40 -40,-28 -43,-8 M-14,-30 C-24,-28 -30,-20 -31,-13" fill="none" stroke="#7a5438" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g id="hairR">
+        <path d="M1,-46 C22,-50 46,-40 49,-14 C51,2 45,10 38,15 C41,0 36,-12 26,-17 C16,-21 8,-18 4,-7 Z" fill="url(#hairG)" stroke="#120a05" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M8,-40 C26,-40 40,-28 43,-8 M14,-30 C24,-28 30,-20 31,-13" fill="none" stroke="#7a5438" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- 尖领 -->
+    <path d="M-2,-35 L-24,-39 L-13,-19 Z M2,-35 L24,-39 L13,-19 Z" fill="#fff" stroke="#8d93aa" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- 麦克风画在头前面，跟随右翅 -->
+    <g id="mic" style="display:none"><path d="M24,34 L44,0" stroke="#26262e" stroke-width="7" stroke-linecap="round"/><circle cx="48" cy="-7" r="10" fill="#6b6f7d" stroke="#26262e" stroke-width="2.5"/><path d="M42,-11 L55,-3 M43,-3 L54,-11" stroke="#3a3d47" stroke-width="1.5"/>
+      <path d="M30,27 H12 V33 H30 Z" fill="#fff" stroke="#8d93aa" stroke-width="1.5"/><path d="M30,33 Q36,46 24,47 Q12,46 13,33 Z" fill="#ffd23a" stroke="#a87300" stroke-width="2"/></g>
+  </g>
+
+  <g id="ball"><use id="ballUse" href="#ballArt"/><ellipse cx="-7" cy="-9" rx="6" ry="3.4" fill="#fff" opacity=".35" transform="rotate(-35 -7 -9)"/></g>
+  <g id="fx"></g>
+  <g id="crowd"></g>
+</g>
+<rect id="dim" width="800" height="500" fill="#000" opacity="0" pointer-events="none"/>
+<rect id="flash" width="800" height="500" fill="#fff" opacity="0" pointer-events="none"/>
+</svg>
+</div>
+
+<div class="ctrl" role="group" aria-label="切换动作">
+  <button data-m="sing">唱</button>
+  <button data-m="jump">跳</button>
+  <button data-m="rap">Rap</button>
+  <button data-m="ball" aria-pressed="true">篮球</button>
+  <button data-m="sig">招牌动作</button>
+  <button data-m="all">全都要</button>
+  <button id="music" class="fx" aria-pressed="false">♪ 开鼓点</button>
+  <button id="gc" class="fx" aria-pressed="false">鬼畜模式</button>
+</div>
+<div class="song" role="group" aria-label="导入音乐">
+  <button id="pick" class="fx">导入音乐</button><input id="file" type="file" accept="audio/*" hidden>
+  <button id="play" class="sm" disabled>播放</button>
+  <span id="songName">还没导入歌曲</span>
+  <label for="bpm">BPM</label><input id="bpm" type="number" min="50" max="220" step="0.5" value="120">
+  <button id="half" class="sm" title="速度减半">½</button><button id="dbl" class="sm" title="速度翻倍">×2</button>
+  <button id="tap" class="sm" title="跟着拍子连点，测速并对齐">对拍</button>
+</div>
+<p class="hint">有歌曲文件：点“导入音乐”，只在这个浏览器里播放，不会上传，会自动测速对拍。<br>没有文件：用音乐 App 或另一个窗口把歌放出来，跟着拍子连点“对拍”（或按 T）3 下以上，小鸡就按这个速度跳；跑偏了再点几下。</p>
+<div class="song" role="group" aria-label="去音乐平台听歌">
+  <span>去听这首歌：</span>
+  <a class="pill" href="https://y.qq.com/n/ryqq/search?w=%E5%8F%AA%E5%9B%A0%E4%BD%A0%E5%A4%AA%E7%BE%8E" target="_blank" rel="noopener">QQ 音乐</a>
+  <a class="pill" href="https://music.163.com/#/search/m/?s=%E5%8F%AA%E5%9B%A0%E4%BD%A0%E5%A4%AA%E7%BE%8E&amp;type=1" target="_blank" rel="noopener">网易云音乐</a>
+</div>
+<footer>快捷键 <kbd>1</kbd>–<kbd>6</kbd> 切换动作 · <kbd>M</kbd> 鼓点 · <kbd>G</kbd> 鬼畜 · <kbd>P</kbd> 播放歌曲 · <kbd>T</kbd> 对拍 · 点舞台跳过开场<br>原创卡通小鸡 · 鼓点为浏览器实时合成 · 致敬中文互联网经典梗</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mod=(a,n)=>((a%n)+n)%n, cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const S=(e,v)=>e.setAttribute('transform',v);
+const E={};
+['world','chick','head','hairL','hairR','hairTop','wingL','wingR','legL','legR','beakB','eyesO','eyesH','mic','spinBall','spinUse',
+ 'ball','ballUse','shadow','ballShadow','fx','stampL','flash','dim','crowd','ledTxt','lt1','lt2','beamL','beamR','beamP1','beamP2','fog'].forEach(k=>E[k]=$(k));
+
+let BPM=120, BEAT=.5, lastT=0;
+let mode='ball', guichu=false, start=performance.now(), prev=start, intro=!reduce, introDone=false;
+const P={cx:intro?-90:400,cy:330,rot:0,sx:1,sy:1,hr:0,hy:0,aL:5,aR:5,ll:-6,lr:6,mouth:0};
+const hair={a:0,v:0}; let lastAng=0,lastCy=330;
+let items=[], stamps=[], lastSeg=null, lastB=-1, lastHB=-1, blinkAt=2, blinkEnd=0, flashV=0, punch=0, ballBehind=false, L=900;
+
+// 舞台灯泡 + 观众
+E.dots=$('dots');
+E.dots.innerHTML=Array.from({length:22},(_,i)=>`<circle cx="${20+i*36}" cy="376" r="4" fill="${i%2?'#ffd23a':'#ff4fa3'}"/>`).join('');
+const bulbs=[...E.dots.children];
+E.crowd.innerHTML=Array.from({length:15},(_,i)=>{const x=22+i*54+(i%2)*8, s=(.82+((i*37)%10)/40).toFixed(2), c=i%3?'#ffd23a':'#ff4fa3';
+  return `<g class="fan" data-x="${x}" data-s="${s}"><path d="M-27,0 Q-27,-34 0,-37 Q27,-34 27,0 Z" fill="#0b0616"/><circle cy="-48" r="15" fill="#0b0616"/>
+  <g class="arm"><path d="M14,-26 L22,-58" stroke="#0b0616" stroke-width="8" stroke-linecap="round"/><path d="M22,-58 V-94" stroke="${c}" stroke-width="14" opacity=".28" stroke-linecap="round"/><path d="M22,-58 V-94" stroke="${c}" stroke-width="5" stroke-linecap="round"/></g></g>`}).join('');
+const fans=[...E.crowd.children].map((g,i)=>({g,i,arm:g.querySelector('.arm'),x:+g.dataset.x,s:+g.dataset.s}));
+
+function measure(){try{const w=E.lt1.getComputedTextLength();if(w>50)L=w;}catch(e){}E.lt2.setAttribute('x',L);}
+measure(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+
+// 粒子：飘字 / 彩纸 / 砸字
+function mk(tag,at,parent){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(parent||E.fx).appendChild(e);return e;}
+const FONT='ZCOOL KuaiLe, PingFang SC, Microsoft YaHei, sans-serif';
+function word(s,x,y,vx,vy,size,fill,life){const e=mk('text',{'font-size':size,fill,'text-anchor':'middle','font-family':FONT,stroke:'#1b1030','stroke-width':5,'paint-order':'stroke'});
+  e.textContent=s;items.push({e,x,y,vx,vy,g:0,r:0,vr:0,life,age:0});}
+function confetti(n){const cs=['#ffd23a','#ff4fa3','#7ff3ff','#ff7a1a','#ffffff'];
+  for(let i=0;i<n;i++){const e=mk('rect',{x:-5,y:-3,width:10,height:6,fill:cs[i%5]});
+  items.push({e,x:400+(Math.random()-.5)*240,y:150,vx:(Math.random()-.5)*520,vy:-180-Math.random()*320,g:620,r:Math.random()*360,vr:(Math.random()-.5)*720,life:2.6,age:0});}}
+function stamp(s,size){const e=mk('text',{y:size*.36,'font-size':size,fill:'#ffd23a',stroke:'#ff7a1a','stroke-width':8,'paint-order':'stroke','text-anchor':'middle','font-family':FONT},E.stampL);
+  e.textContent=s;stamps.push({e,age:0});flashV=Math.max(flashV,.16);punch=1;}
+
+// 模式按钮
+const btns=[...document.querySelectorAll('[data-m]')];
+function endIntro(){if(!intro)return;intro=false;introDone=true;E.dim.setAttribute('opacity',0);}
+function setMode(m){endIntro();mode=m;btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));
+  const b=btns.find(x=>x.dataset.m===m);word(b.textContent+'!',400,150,0,-30,46,'#ffd23a',1.3);if(m==='all')confetti(70);}
+btns.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('stage').addEventListener('click',()=>{if(intro){endIntro();stamp('鸡你太美',140);confetti(60);}});
+const gcBtn=$('gc');
+gcBtn.addEventListener('click',()=>{guichu=!guichu;gcBtn.setAttribute('aria-pressed',guichu);if(guichu)stamp('鬼畜',200);});
+
+// 练习时长
+const clock=$('clock');
+setInterval(()=>{const s=Math.floor((performance.now()-start)/1000);clock.textContent=s<5?'两年半':`两年半 + ${s} 秒`;},500);
+
+// ---------- 原创鼓点（Web Audio 实时合成） ----------
+let ac=null,master=null,nextT=0,step=0,timer=null;
+let an=null,fd=null;
+function initAudio(){ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=256;an.connect(ac.destination);fd=new Uint8Array(an.frequencyBinCount);const comp=ac.createDynamicsCompressor();master=ac.createGain();master.gain.value=.8;master.connect(comp);comp.connect(ac.destination);}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);
+  g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(master);o.start(t);o.stop(t+.33);}
+function noise(t,dur,vol,type,f){const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*dur),ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;fl.type=type;fl.frequency.value=f;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);}
+function bass(t,n){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='square';o.frequency.value=55*Math.pow(2,n/12);f.type='lowpass';f.frequency.value=700;
+  g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.24);}
+function pad(t,ch){const f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=1100;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.08);g.gain.linearRampToValueAtTime(0,t+BEAT*4);
+  f.connect(g);g.connect(master);ch.forEach(n=>{[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=220*Math.pow(2,n/12);o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+BEAT*4);});});}
+const chords=[[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]], roots=[0,-4,3,-2], bp=[0,0,12,0,0,7,12,0];
+function sched(){const sp=BEAT/4;while(nextT<ac.currentTime+.12){const s=step%16, bar=Math.floor(step/16)%4;
+  if(s%4===0||s===10)kick(nextT); if(s===4||s===12)noise(nextT,.2,.55,'bandpass',1500);
+  if(s%2===0)noise(nextT,s%4===2?.16:.04,.13,'highpass',7000);
+  if(s%2===0)bass(nextT,roots[bar]+bp[s/2]); if(s===0)pad(nextT,chords[bar]);
+  nextT+=sp;step++;}}
+const musicBtn=$('music');
+musicBtn.addEventListener('click',()=>{try{if(!ac)initAudio();
+  if(timer){stopDrums();return;}
+  if(song&&song.playing)pauseSong();
+  ac.resume();const el=(performance.now()-start)/1000, nb=Math.ceil(el/BEAT+.15);   // 对齐到画面的下一拍
+  nextT=ac.currentTime+(nb*BEAT-el);step=(nb%16)*4;timer=setInterval(sched,25);
+  musicBtn.setAttribute('aria-pressed','true');musicBtn.textContent='♪ 关鼓点';
+}catch(err){musicBtn.textContent='浏览器不支持音频';}});
+function stopDrums(){if(timer){clearInterval(timer);timer=null;}musicBtn.setAttribute('aria-pressed','false');musicBtn.textContent='♪ 开鼓点';}
+
+// ---------- 导入本地歌曲：自动测速 + 对拍 ----------
+function detect(buf){
+  const sr=buf.sampleRate,n=buf.length,hop=512,d0=buf.getChannelData(0),d1=buf.numberOfChannels>1?buf.getChannelData(1):d0;
+  const s0=Math.floor(Math.min(sr*5,n*.1)),frames=Math.floor((Math.min(n,s0+sr*120)-s0)/hop);if(frames<300)return null;
+  const fps=sr/hop,k=Math.exp(-2*Math.PI*180/sr),on=new Float32Array(frames);let lp=0,pv=0;
+  for(let f=0;f<frames;f++){let e=0,el=0;const o=s0+f*hop;
+    for(let i=0;i<hop;i++){const x=(d0[o+i]+d1[o+i])*.5;lp=k*lp+(1-k)*x;e+=x*x;el+=lp*lp;}
+    const v=Math.log(1e-6+Math.sqrt(el/hop)*3+Math.sqrt(e/hop));on[f]=f?Math.max(0,v-pv):0;pv=v;}
+  let best=-1,lag0=0;const minL=Math.floor(fps*60/200),maxL=Math.ceil(fps*60/55);      // 自相关粗测
+  for(let g=minL;g<=maxL;g++){let s=0;for(let f=g;f<frames;f++)s+=on[f]*on[f-g];s/=frames-g;
+    const bpm=60*fps/g,w=Math.exp(-.5*Math.pow(Math.log2(bpm/120)/.8,2));if(s*w>best){best=s*w;lag0=g;}}
+  let bpm=60*fps/lag0;while(bpm<75)bpm*=2;while(bpm>170)bpm/=2;
+  let bb=bpm,bp=0,bv=-1;                                                                 // 梳状细调速度 + 找相位
+  for(let c=bpm*.97;c<=bpm*1.03;c+=.05){const P=60*fps/c;
+    for(let ph=0;ph<P;ph++){let s=0;for(let x=ph;x<frames-1;x+=P){const i=x|0,fr=x-i;s+=on[i]*(1-fr)+on[i+1]*fr;}if(s>bv){bv=s;bb=c;bp=ph;}}}
+  return {bpm:bb,off:mod(s0/sr+bp/fps,60/bb)};
+}
+let song=null;const fileIn=$('file'),playBtn=$('play'),nameEl=$('songName'),bpmIn=$('bpm');
+const lat=()=>ac.outputLatency||ac.baseLatency||0;
+function setBPM(v){v=cl(+v||120,50,220);BPM=v;BEAT=60/BPM;bpmIn.value=Math.round(BPM*10)/10;}
+bpmIn.addEventListener('change',()=>setBPM(bpmIn.value));
+$('half').addEventListener('click',()=>setBPM(BPM/2));$('dbl').addEventListener('click',()=>setBPM(BPM*2));
+$('pick').addEventListener('click',()=>fileIn.click());
+fileIn.addEventListener('change',async()=>{const f=fileIn.files&&fileIn.files[0];if(!f)return;
+  try{if(!ac)initAudio();ac.resume();nameEl.textContent='正在解析和测速…';
+    const ab=await f.arrayBuffer();
+    const buf=await new Promise((res,rej)=>{const p=ac.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej);});
+    if(song&&song.playing)pauseSong();
+    await new Promise(r=>setTimeout(r,30));
+    const r=detect(buf)||{bpm:120,off:0};
+    song={buf,off:r.off,pos:0,playing:false,src:null,t0:0};setBPM(r.bpm);
+    nameEl.textContent=f.name.replace(/\.[^.]+$/,'')+` · 约 ${Math.round(r.bpm)} BPM`;nameEl.title=f.name;
+    playBtn.disabled=false;playSong();
+  }catch(e){nameEl.textContent='这个文件解析不了，换个 mp3 或 wav 试试';}
+  fileIn.value='';});
+function playSong(){if(!song)return;if(!ac)initAudio();stopDrums();ac.resume();endIntro();
+  if(song.pos>=song.buf.duration-.05)song.pos=0;
+  const src=ac.createBufferSource();src.buffer=song.buf;src.connect(an);src.start(0,song.pos);
+  song.t0=ac.currentTime-song.pos;song.src=src;song.playing=true;
+  src.onended=()=>{if(song&&song.src===src&&song.playing){song.playing=false;song.pos=0;start=performance.now()-lastT*1000;playBtn.textContent='播放';}};
+  playBtn.textContent='暂停';word('上音乐!',400,150,0,-30,46,'#ff4fa3',1.3);}
+function pauseSong(){if(!song||!song.playing)return;song.pos=ac.currentTime-song.t0;song.playing=false;try{song.src.stop();}catch(e){}
+  start=performance.now()-lastT*1000;playBtn.textContent='播放';}
+playBtn.addEventListener('click',()=>{if(song)song.playing?pauseSong():playSong();});
+let taps=[];
+$('tap').addEventListener('click',()=>{const now=performance.now();
+  if(song&&song.playing){song.off=mod(ac.currentTime-song.t0-lat(),8*BEAT);word('对拍!',400,150,0,-30,40,'#7ff3ff',1);return;}
+  if(taps.length&&now-taps[taps.length-1]>2000)taps=[];            // 停顿超过 2 秒就重新开始测
+  taps.push(now);if(taps.length>16)taps.shift();
+  stopDrums();endIntro();const n=taps.length;
+  if(n>=3){let sx=0,sy=0,sxx=0,sxy=0;taps.forEach((y,i)=>{sx+=i;sy+=y;sxx+=i*i;sxy+=i*y;});   // 线性拟合：斜率=每拍时长，截距=第一拍
+    const per=(n*sxy-sx*sy)/(n*sxx-sx*sx),b0=(sy-per*sx)/n;
+    if(per>270&&per<1200){setBPM(60000/per);start=b0;}}
+  else start=now;
+  if(!song)nameEl.textContent=n>=3?`跟拍中 · 约 ${Math.round(BPM)} BPM`:`再点 ${3-n} 下测速`;
+  word(n>=3?Math.round(BPM)+' BPM':'对拍!',400,150,0,-30,40,'#7ff3ff',1);});
+function lvl(){an.getByteFrequencyData(fd);let s=0;for(let i=1;i<7;i++)s+=fd[i];return cl((s/6/255-.35)/.6,0,1);}
+
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+  const ms=['sing','jump','rap','ball','sig','all'];if(k>='1'&&k<='6')setMode(ms[+k-1]);else if(k==='m')musicBtn.click();else if(k==='g')gcBtn.click();else if(k==='p'&&!playBtn.disabled)playBtn.click();else if(k==='t')$('tap').click();});
+
+// ---------- 动画 ----------
+const H=[1,1,-1,-1,1,1,-1,1]; // 运球手：右右左左(胯下)右右左右
+function frame(now){
+  const dt=Math.min(.05,Math.max(.001,(now-prev)/1000)); prev=now;
+  const songOn=!!(song&&song.playing);
+  const t=songOn?ac.currentTime-song.t0-song.off-lat():(now-start)/1000, tp=now/1000; lastT=t;
+  const beat=t/BEAT, b=Math.floor(beat), ph=beat-b;
+  let pb=beat; const k8=mod(beat,8), stutter=guichu&&!intro&&k8>=6;
+  if(stutter) pb=beat-k8+6+mod(k8-6,.5);                     // 鬼畜复读：最后两拍反复播放同一个半拍
+  const pB=Math.floor(pb), pph=pb-pB;
+  let m=mode; if(m==='all') m=['ball','sing','jump','rap','sig'][Math.floor(beat/8)%5];
+  if(intro) m='intro';
+  const T={cx:400,cy:330,rot:0,sx:1,sy:1,hr:0,hy:0,aL:5,aR:5,ll:-6,lr:6,mouth:0};
+  let spin=0,hf=0,ballOn=false,bxo=0,by=400,behind=false,happy=false,micOn=false,spinOn=false;
+  const newBeat=b!==lastB; if(newBeat)lastB=b;
+  const dribble=()=>{const seg=Math.round(pb),u=pb-seg+.5,from=H[mod(seg-1,8)],to=H[mod(seg,8)],k=mod(seg,8),h=Math.abs(Math.cos(u*Math.PI));
+    return {seg,u,from,to,k,h,act:u<.5?from:to};};
+
+  if(m==='intro'){
+    const ti=t;
+    if(ti<2.2){const e=1-Math.pow(1-ti/2.2,2), w=Math.sin(ti*Math.PI*2.6);
+      T.cx=-90+490*e; T.cy=330-Math.abs(w)*9; T.ll=w*22; T.lr=-w*22; T.rot=w*4; T.hr=Math.abs(w)*6-3;
+      const d=dribble(); ballOn=true; bxo=88; by=400-d.h*65; T.aR=60-(1-d.h)*45; T.aL=20+w*15; hf=w*6;
+    }else{T.aR=145;T.aL=-15;T.hr=-8;T.hy=-2;ballOn=true;bxo=96+Math.min(1,(ti-2.2)*3)*30;by=400;hf=Math.sin(ti*20)*Math.exp(-(ti-2.2)*4)*20;
+      if(!introDone&&ti>2.3){introDone=true;stamp('鸡你太美',140);confetti(80);}}
+    E.dim.setAttribute('opacity',ti<1.8?.6:Math.max(0,.6-(ti-1.8)/.6*.6));
+    if(ti>3.4)endIntro();
+  }else if(m==='ball'){                                   // 运球：变向 + 胯下
+    const d=dribble(); ballOn=true; bxo=88*(d.from+(d.to-d.from)*d.u); by=400-d.h*65;
+    behind=d.k===4&&d.from!==d.to; const ar=60-(1-d.h)*45;
+    T.aR=d.act>0?ar:-5; T.aL=d.act<0?ar:-5; T.cy=330+(1-d.h)*7; T.rot=d.act*4; T.hr=Math.sin(pb*Math.PI)*5;
+    T.ll=behind?-20:-9; T.lr=behind?20:9; hf=Math.sin(pb*Math.PI)*4;
+    if(d.seg!==lastSeg){lastSeg=d.seg;if(d.from!==d.to)word(behind?'胯下!':'变向!',400+d.to*170,300,d.to*30,-50,32,'#7ff3ff',.9);}
+  }else if(m==='jump'){                                   // 跳：下蹲 → 腾空 → 落地缓冲，每4拍转一圈
+    if(pph<.15){T.sy=.84;T.sx=1.12;T.cy=342;T.aL=T.aR=-15;}
+    else if(pph<.85){const q=(pph-.15)/.7,s=Math.sin(q*Math.PI);T.cy=330-4*q*(1-q)*110;T.sy=1.07;T.sx=.95;T.aL=T.aR=30+90*s;T.ll=-26*s;T.lr=26*s;
+      if(pB%4===3)spin=q*360;}
+    else{T.sy=.86;T.sx=1.1;T.cy=340;T.aL=T.aR=10;}
+  }else if(m==='sing'){                                   // 唱：握麦、眯眼、摇摆
+    happy=true;micOn=true;T.rot=Math.sin(pb*Math.PI/2)*8;T.hr=Math.sin(pb*Math.PI)*8;T.mouth=Math.abs(Math.sin(pb*Math.PI*2))*9;
+    T.aR=110;T.aL=70+Math.sin(pb*Math.PI)*25;T.cy=330-Math.abs(Math.sin(pb*Math.PI))*5;
+    if(newBeat)word(['♪','♫','♬'][b%3],P.cx+(b%2?80:-80),190,(b%2?1:-1)*40,-60,36,b%2?'#ff4fa3':'#ffd23a',1.8);
+  }else if(m==='rap'){                                    // Rap：滑步、点头、交替指天
+    const jab=Math.exp(-pph*6);T.cx=400+Math.sin(pb*Math.PI/2)*70;T.hr=2+10*jab;T.hy=jab*4;T.cy=330+jab*6;
+    if(pB%2){T.aL=40+70*jab;T.aR=-5;T.ll=-16;T.lr=4;T.rot=-5}else{T.aR=40+70*jab;T.aL=-5;T.ll=-4;T.lr=16;T.rot=5}
+    T.mouth=pph<.4?8:2;
+    if(newBeat)word(['yo!','skr~','啊哈','duang'][b%4],P.cx+(b%2?120:-120),220,0,-40,30,'#7ff3ff',1.2);
+  }else{                                                  // 招牌：耸肩 → 铁山靠，翅尖转球
+    spinOn=true;T.aR=120+Math.sin(pb*Math.PI*2)*4;const k=mod(pb,8),side=pB%2?1:-1;
+    if(k<4){const sh=Math.abs(Math.sin(pb*Math.PI*2));T.sy=1-sh*.07;T.sx=1+sh*.05;T.hy=sh*9;T.aL=-10+sh*25;T.cy=330+sh*4;hf=sh*8;
+      if(newBeat&&mod(b,8)<1)word('耸肩~',400,150,0,-40,32,'#ffd23a',1);}
+    else{const hit=Math.exp(-pph*5);T.cx=400+side*hit*45;T.rot=-side*hit*20;T.ll=side*14*hit-4;T.lr=side*14*hit+4;T.aL=20;T.hr=side*10*hit;hf=side*hit*22;
+      if(newBeat)word('铁山靠!',400+side*170,250,side*40,-30,32,'#ff4fa3',1);}
+  }
+
+  // 平滑过渡
+  const a=1-Math.exp(-dt*22); for(const k in T)P[k]+=(T[k]-P[k])*a;
+  const sh=stutter&&!reduce?(Math.random()-.5)*7:0;
+  S(E.chick,`translate(${P.cx+sh},${P.cy}) rotate(${reduce?0:spin}) translate(0,86) rotate(${P.rot}) scale(${reduce?1:P.sx},${reduce?1:P.sy}) translate(0,-86)`);
+  S(E.head,`translate(0,${-74+P.hy}) rotate(${P.hr})`);
+  S(E.wingL,`translate(-50,-6) rotate(${P.aL})`); S(E.wingR,`translate(50,-6) rotate(${-P.aR})`); S(E.mic,`translate(50,-6) rotate(${-P.aR})`);
+  S(E.legL,`rotate(${P.ll} -18 40)`); S(E.legR,`rotate(${P.lr} 18 40)`);
+  S(E.beakB,`translate(0,${P.mouth})`);
+
+  // 中分刘海：弹簧跟随（甩头、落地都会晃）
+  const ang=P.rot+P.hr, angV=(ang-lastAng)/dt, vy=(P.cy-lastCy)/dt; lastAng=ang; lastCy=P.cy;
+  const target=hf-cl(angV*.05,-20,20);
+  hair.v+=((target-hair.a)*220-hair.v*16)*dt; hair.a+=hair.v*dt;
+  const flare=cl(vy*.03,-5,14);
+  S(E.hairL,`rotate(${hair.a+flare} -2 -44)`); S(E.hairR,`rotate(${hair.a-flare} 2 -44)`); S(E.hairTop,`rotate(${hair.a*.4} 0 -40)`);
+
+  // 眼睛 / 麦克风 / 转球
+  if(tp>blinkAt){blinkEnd=tp+.12;blinkAt=tp+2+Math.random()*3;}
+  E.eyesO.style.display=happy?'none':''; E.eyesH.style.display=happy?'':'none';
+  S(E.eyesO,tp<blinkEnd?'scale(1 .12)':'');
+  E.mic.style.display=micOn?'':'none'; E.spinBall.style.display=spinOn?'':'none';
+  if(spinOn)S(E.spinUse,`rotate(${beat*900})`);
+
+  // 篮球
+  const bx=P.cx+bxo;
+  E.ball.style.display=ballOn?'':'none'; E.ballShadow.style.display=ballOn?'':'none';
+  if(ballOn){S(E.ball,`translate(${bx},${by})`);S(E.ballUse,`rotate(${pb*200})`);
+    E.ballShadow.setAttribute('cx',bx);E.ballShadow.setAttribute('rx',8+cl((by-335)/65,0,1)*14);}
+  if(behind!==ballBehind){ballBehind=behind;E.world.insertBefore(E.ball,behind?E.chick:E.chick.nextSibling);}
+  E.shadow.setAttribute('cx',P.cx); E.shadow.setAttribute('rx',cl(70-(330-P.cy)*.35,30,80));
+
+  // 灯光、大屏、观众、烟雾
+  bulbs.forEach((c,i)=>c.setAttribute('opacity',(i+b)%3===0?1:.3));
+  S(E.beamL,`rotate(${Math.sin(tp)*12} 140 0)`); S(E.beamR,`rotate(${-Math.sin(tp)*12} 660 0)`);
+  const pk=Math.exp(-ph*4)*.8*(songOn?.35+lvl()*.9:1); E.beamP1.setAttribute('opacity',b%2?pk:0); E.beamP2.setAttribute('opacity',b%2?0:pk);
+  S(E.ledTxt,`translate(${178-mod(tp*90,L)},0)`);
+  S(E.fog,`translate(${Math.sin(tp*.4)*40},0)`);
+  const bounce=Math.abs(Math.sin(beat*Math.PI));
+  fans.forEach(f=>{S(f.g,`translate(${f.x},${500-(f.i%3===0?bounce*7:0)}) scale(${f.s})`);S(f.arm,`rotate(${Math.sin(beat*Math.PI+f.i*.7)*24} 14 -26)`);});
+
+  // 鬼畜：每拍砸一个字，复读段连砸“鸡”
+  const hb=Math.floor(beat*2);
+  if(hb!==lastHB){lastHB=hb;if(guichu&&!intro){if(stutter)stamp('鸡',220);else if(hb%2===0)stamp('鸡你太美'[mod(b,4)],240);}}
+  const sc=reduce?1:1+.05*punch; punch*=Math.exp(-dt*9);
+  S(E.world,`translate(400,300) scale(${sc}) translate(-400,-300)`);
+  E.flash.setAttribute('opacity',flashV.toFixed(3)); flashV*=Math.exp(-dt*10);
+
+  stamps=stamps.filter(s=>{s.age+=dt;const k=1+.5*Math.exp(-s.age*14);S(s.e,`translate(400,250) scale(${k})`);
+    s.e.setAttribute('opacity',s.age<.25?.9:Math.max(0,.9-(s.age-.25)/.35));if(s.age>.6){s.e.remove();return false}return true;});
+  items=items.filter(p=>{p.age+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+    S(p.e,`translate(${p.x},${p.y}) rotate(${p.r})`);p.e.setAttribute('opacity',Math.max(0,1-p.age/p.life));
+    if(p.age>p.life){p.e.remove();return false}return true;});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
