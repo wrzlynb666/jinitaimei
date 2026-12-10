@@ -190,6 +190,7 @@ button{font-weight:700}
   <button data-m="rap">Rap</button>
   <button data-m="ball" aria-pressed="true">篮球</button>
   <button data-m="sig">招牌动作</button>
+  <button data-m="67">6 7</button>
   <button data-m="all">全都要</button>
   <button id="music" class="fx" aria-pressed="false">♪ 开鼓点</button>
   <button id="gc" class="fx" aria-pressed="false">鬼畜模式</button>
@@ -208,7 +209,7 @@ button{font-weight:700}
   <a class="pill" href="https://y.qq.com/n/ryqq/search?w=%E5%8F%AA%E5%9B%A0%E4%BD%A0%E5%A4%AA%E7%BE%8E" target="_blank" rel="noopener">QQ 音乐</a>
   <a class="pill" href="https://music.163.com/#/search/m/?s=%E5%8F%AA%E5%9B%A0%E4%BD%A0%E5%A4%AA%E7%BE%8E&amp;type=1" target="_blank" rel="noopener">网易云音乐</a>
 </div>
-<footer>快捷键 <kbd>1</kbd>–<kbd>6</kbd> 切换动作 · <kbd>M</kbd> 鼓点 · <kbd>G</kbd> 鬼畜 · <kbd>P</kbd> 播放歌曲 · <kbd>T</kbd> 对拍 · 点舞台跳过开场<br>原创卡通小鸡 · 鼓点为浏览器实时合成 · 致敬中文互联网经典梗</footer>
+<footer>快捷键 <kbd>1</kbd>–<kbd>7</kbd> 切换动作 · <kbd>M</kbd> 鼓点 · <kbd>G</kbd> 鬼畜 · <kbd>P</kbd> 播放歌曲 · <kbd>T</kbd> 对拍 · 点舞台跳过开场<br>原创卡通小鸡 · 鼓点为浏览器实时合成 · 致敬中文互联网经典梗</footer>
 
 <script>
 {
@@ -254,7 +255,8 @@ function stamp(s,size){const e=mk('text',{y:size*.36,'font-size':size,fill:'#ffd
 const btns=Array.prototype.slice.call(document.querySelectorAll('[data-m]'));
 function endIntro(){if(!intro)return;intro=false;introDone=true;E.dim.setAttribute('opacity',0);}
 function setMode(m){endIntro();mode=m;btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));
-  const b=btns.find(x=>x.dataset.m===m);word(b.textContent+'!',400,150,0,-30,46,'#ffd23a',1.3);if(m==='all')confetti(70);}
+  const b=btns.find(x=>x.dataset.m===m);word(b.textContent+'!',400,150,0,-30,46,'#ffd23a',1.3);if(m==='all')confetti(70);
+  if(m==='67'){try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){const u=new SpeechSynthesisUtterance('six seven');u.lang='en-US';u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}}
 btns.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 $('stage').addEventListener('click',()=>{if(intro){endIntro();stamp('鸡你太美',140);confetti(60);}});
 const gcBtn=$('gc');
@@ -352,7 +354,7 @@ $('tap').addEventListener('click',()=>{const now=performance.now();
 function lvl(){an.getByteFrequencyData(fd);let s=0;for(let i=1;i<7;i++)s+=fd[i];return cl((s/6/255-.35)/.6,0,1);}
 
 document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
-  const ms=['sing','jump','rap','ball','sig','all'];if(k>='1'&&k<='6')setMode(ms[+k-1]);else if(k==='m')musicBtn.click();else if(k==='g')gcBtn.click();else if(k==='p'&&!playBtn.disabled)playBtn.click();else if(k==='t')$('tap').click();});
+  const ms=['sing','jump','rap','ball','sig','all','67'];if(k>='1'&&k<='7')setMode(ms[+k-1]);else if(k==='m')musicBtn.click();else if(k==='g')gcBtn.click();else if(k==='p'&&!playBtn.disabled)playBtn.click();else if(k==='t')$('tap').click();});
 
 // ---------- 动画 ----------
 const H=[1,1,-1,-1,1,1,-1,1]; // 运球手：右右左左(胯下)右右左右
@@ -364,7 +366,7 @@ function frameBody(now){
   let pb=beat; const k8=mod(beat,8), stutter=guichu&&!intro&&k8>=6;
   if(stutter) pb=beat-k8+6+mod(k8-6,.5);                     // 鬼畜复读：最后两拍反复播放同一个半拍
   const pB=Math.floor(pb), pph=pb-pB;
-  let m=mode; if(m==='all') m=['ball','sing','jump','rap','sig'][Math.floor(beat/8)%5];
+  let m=mode; if(m==='all') m=['ball','sing','jump','rap','sig','67'][Math.floor(beat/8)%6];
   if(intro) m='intro';
   const T={cx:400,cy:330,rot:0,sx:1,sy:1,hr:0,hy:0,aL:5,aR:5,ll:-6,lr:6,mouth:0};
   let spin=0,hf=0,ballOn=false,bxo=0,by=400,behind=false,happy=false,micOn=false,spinOn=false;
@@ -401,6 +403,12 @@ function frameBody(now){
     if(pB%2){T.aL=40+70*jab;T.aR=-5;T.ll=-16;T.lr=4;T.rot=-5}else{T.aR=40+70*jab;T.aL=-5;T.ll=-4;T.lr=16;T.rot=5}
     T.mouth=pph<.4?8:2;
     if(newBeat)word(['yo!','skr~','啊哈','duang'][b%4],P.cx+(b%2?120:-120),220,0,-40,30,'#7ff3ff',1.2);
+  }else if(m==='67'){                                    // 6 7：两只翅膀掌心朝上，一上一下来回掂
+    const w=Math.sin(pb*Math.PI*2);
+    T.aL=50+w*35;T.aR=50-w*35;T.hr=w*6;T.rot=-w*3;T.cy=330+Math.abs(w)*4;T.sx=1+Math.abs(w)*.03;T.sy=1-Math.abs(w)*.03;
+    T.ll=-10;T.lr=10;T.mouth=2;hf=w*5;
+    if(newBeat){const six=mod(b,2)===0;word(six?'6':'7',P.cx+(six?-150:150),250,(six?-1:1)*20,-70,90,six?'#ffd23a':'#ff4fa3',.9);
+      if(mod(b,4)===3)stamp('67',220);}
   }else{                                                  // 招牌：耸肩 → 铁山靠，翅尖转球
     spinOn=true;T.aR=120+Math.sin(pb*Math.PI*2)*4;const k=mod(pb,8),side=pB%2?1:-1;
     if(k<4){const sh=Math.abs(Math.sin(pb*Math.PI*2));T.sy=1-sh*.07;T.sx=1+sh*.05;T.hy=sh*9;T.aL=-10+sh*25;T.cy=330+sh*4;hf=sh*8;
